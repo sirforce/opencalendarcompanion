@@ -1,10 +1,37 @@
 # Open Calendar Companion and Open People Companion
 
+> **This is a fork** of [shanselman/opencalendarcompanion](https://github.com/shanselman/opencalendarcompanion). It adds **Open Companion for macOS**, a native Mac port that also responds to invitations, schedules meetings and sends mail: see [macos/README.md](macos/README.md). The Windows apps below are Scott Hanselman's work and are unchanged.
+
 Tiny Windows apps that you pin to your taskbar. Click **Open Calendar Companion** to see your Microsoft 365 calendar and join meetings with one click, without opening Outlook. Click **Open People Companion** to find people, see their contact details, and explore your org chart.
 
 They are unofficial, open-source, read-only stand-ins for the Microsoft 365 "Calendar" and "People" companion apps, built to look and feel like them.
 
 **This is an independent project. It is not a Microsoft product and is not affiliated with, endorsed by, or supported by Microsoft.**
+
+## Windows and macOS side by side
+
+The macOS app started as a port of the Windows companions and keeps their look: the same colour-coded day, the same people cards and org chart. On the Mac the two apps are one, with meeting details, scheduling and mail alongside. All screenshots use fictional demo data.
+
+<table>
+<tr><th width="30%">Windows</th><th>macOS</th></tr>
+<tr>
+<td><img src="docs/screenshot.png" alt="Open Calendar Companion on Windows showing a day of demo meetings"></td>
+<td><img src="docs/macos/day.png" alt="Open Companion on macOS: sidebar, the same day of demo meetings, and the selected meeting's details with Join and response buttons"></td>
+</tr>
+<tr><td><em>Calendar: a day, with Join buttons.</em></td><td><em>The same day, with the meeting's attendees, responses and notes beside it.</em></td></tr>
+<tr>
+<td><img src="docs/people-org.png" alt="Open People Companion on Windows showing a navigable org chart"></td>
+<td><img src="docs/macos/org.png" alt="Open Companion on macOS: My Org beside a contact card with Teams presence, free/busy and the reporting chain"></td>
+</tr>
+<tr><td><em>People: the org chart.</em></td><td><em>My Org, with a contact card open: Teams presence, today's free/busy, shared calendar.</em></td></tr>
+<tr>
+<td><img src="docs/people-profile.png" alt="Open People Companion on Windows showing a contact card with Teams, email, and meeting actions"></td>
+<td><img src="docs/macos/people.png" alt="Open Companion on macOS: top people with presence dots and a contact card with Chat, Call, Email and Meet"></td>
+</tr>
+<tr><td><em>People: a contact card.</em></td><td><em>Top people with presence dots, and the same card with more detail.</em></td></tr>
+</table>
+
+What the Mac app adds, in pictures, is in **[macos/README.md](macos/README.md)**.
 
 ## Screenshots
 
@@ -68,6 +95,27 @@ The WebView2 profile (cookies, sign-in state) is stored in `%LOCALAPPDATA%\OpenC
 - Your organization's policies still apply. If you can't use Outlook on the web in Edge, this won't work either.
 - Some sign-in or Conditional Access scenarios may not complete promptly. The app shows sign-in when silent sign-in stalls, and reports when a requested service's token cannot be obtained.
 - People photos load asynchronously; some people may have no photo. Recent people can take longer to load than Top or Search.
+
+## macOS
+
+`macos/` holds **Open Companion**, a native SwiftUI app for macOS 26 and later. It is a port of these Windows apps and goes further: one app with a menu bar item and a window that shows your calendar and people, and also responds to invitations, schedules, edits and cancels meetings with a free/busy view, and sends mail. It signs in the same way as the Windows apps, with no app registration.
+
+See **[macos/README.md](macos/README.md)** for the full feature list, how to build it, what has been verified, and planned work.
+
+Download it from the [latest release](https://github.com/sirforce/opencalendarcompanion/releases/latest): it is signed, notarized, and updates itself. Or install it with Homebrew:
+
+```sh
+brew install --cask sirforce/tap/open-companion
+```
+
+If Homebrew answers "Refusing to load ... from untrusted tap", run `brew trust sirforce/tap` once and try again; recent versions ask before using a third-party tap.
+
+Or build it:
+
+```sh
+xcodebuild -project macos/OpenCompanion.xcodeproj -scheme OpenCompanion -derivedDataPath macos/build build
+open macos/build/Build/Products/Release/OpenCompanion.app
+```
 
 ## Requirements
 

@@ -1,0 +1,18 @@
+// How the app is signed.
+//
+// With nothing else set up, builds are signed to run on this Mac only (ad hoc). That is enough
+// to build and use the app, but the widgets can't share data with it.
+//
+// To sign with your own Apple Developer team, copy Signing.local.xcconfig.example to
+// Signing.local.xcconfig (which git ignores) and fill in your team ID.
+
+// The app's identifier; the widgets' is this plus ".Widgets".
+APP_BUNDLE_ID = io.github.opencalendarcompanion.OpenCompanion
+
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+APP_ENTITLEMENTS = OpenCompanion/OpenCompanion.entitlements
+WIDGET_ENTITLEMENTS = Config/Widgets.entitlements
+
+#include? "Signing.local.xcconfig"

@@ -1,0 +1,8 @@
+// Copy to Signing.local.xcconfig and put your Apple Developer team ID below.
+// A "Developer ID Application" certificate for that team must be in your keychain.
+
+DEVELOPMENT_TEAM = YOURTEAMID
+CODE_SIGN_IDENTITY = Developer ID Application
+// These add the app group the app and its widgets share data through.
+APP_ENTITLEMENTS = Config/OpenCompanion.Team.entitlements
+WIDGET_ENTITLEMENTS = Config/Widgets.Team.entitlements

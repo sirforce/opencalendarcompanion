@@ -480,3 +480,13 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# macOS app (Xcode)
+macos/build/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Local signing settings (your Apple team)
+macos/Config/Signing.local.xcconfig
+macos/dist/

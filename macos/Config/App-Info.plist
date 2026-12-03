@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Updates (Sparkle). The feed is a file attached to the latest GitHub release. -->
+	<key>SUFeedURL</key>
+	<string>https://github.com/sirforce/opencalendarcompanion/releases/latest/download/appcast.xml</string>
+	<!-- The public half of the key releases are signed with; an update not signed by the private half is refused. -->
+	<key>SUPublicEDKey</key>
+	<string>qNSk8dswN4HDaDKxNSVpv+9AW5xV1e5GGFK3ah6APqM=</string>
+	<!-- Lets the updater install from inside the sandbox. -->
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
+</dict>
+</plist>

@@ -42,3 +42,13 @@ jobs:
 
     - name: Test
       run: dotnet test OpenCalendarCompanion.slnx --configuration Release --no-build
+
+  macos:
+    runs-on: macos-26
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7
+
+    - name: Build and test
+      run: xcodebuild -project macos/OpenCompanion.xcodeproj -scheme OpenCompanion -configuration Debug -derivedDataPath macos/build test
